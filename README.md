@@ -1,20 +1,31 @@
-# Hydejack Starter Kit
+# Federica Spoto's website
 
-A quicker, cleaner way to get started blogging with [Hydejack](https://hydejack.com/).
+The template for this website is based on [Hydejack](https://hydejack.com/), documentation available [here](https://hydejack.com/docs/)
 
 ## Quick Start
 ### Running locally
 1. Clone repository (git users), or [download] and unzip.
 2. Open terminal, `cd` into root directory (where `_config.yml` is located)
-3. Run `bundle install` [^1]
+3. Install Node on your machine
+    3.1 macOS (Homebrew): `brew install node`
+    3.2 Ubuntu/Debian: `sudo apt-get install -y nodejs npm`
+4. Run `bundle config set force_ruby_platform true` to ensure precompiled gem when possible 
+5. Run `bundle install` 
 4. Run `bundle exec jekyll serve`
-5. Open <http://localhost:4000/hydejack-starter-kit/>
+5. Open localhost website
 
-## What's next?
-* Open files and read the comments
-* Read the [docs](https://hydejack.com/docs/)
-* Buy the [PRO version](https://hydejack.com/download/) to get the project and resume layout, newsletter subscription box, custom forms, and more.
-
-[^1]: Requires Bundler. Install with `gem install bundler`.
-
-[download]: https://github.com/hydecorp/hydejack-starter-kit/archive/master.zip
+### If the bundle installation does not work, you need to install an update Ruby version
+1. Run `brew update`
+2. Run `brew install ruby@3.3`
+3. Add path to shell: 
+    3.1 `echo 'export PATH="/usr/local/opt/ruby@3.3/bin:$PATH"' >> ~/.zshrc`
+    3.2 `echo 'export PATH="/usr/local/lib/ruby/gems/3.3.0/bin:$PATH"' >> ~/.zshrc`
+4. Execute the changes: `exec zsh -l`
+5. Then update:
+```bash
+ruby -v
+gem install bundler
+bundle config set path 'vendor/bundle'
+bundle install
+bundle exec jekyll serve --livereload
+```
